@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why a Farmer in Kabale Still Sells Blind: Building FMPIS</title>
+<style>
+:root{--bg:#faf8f3;--fg:#222;--muted:#666;--accent:#1b4332;--accent2:#c2570c;--card:#e9f3ed;--line:#ddd;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a17;--fg:#e8e8e4;--muted:#9a9f9b;--accent:#74c69d;--accent2:#f4a261;--card:#1f2a24;--line:#333}}
+:root[data-theme="dark"]{--bg:#151a17;--fg:#e8e8e4;--muted:#9a9f9b;--accent:#74c69d;--accent2:#f4a261;--card:#1f2a24;--line:#333}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.7 Georgia,"Times New Roman",serif}
+header{background:var(--accent);color:#fff;padding:2.5rem 1.2rem}
+header div,main{max-width:720px;margin:0 auto}
+header small{letter-spacing:.08em;text-transform:uppercase;opacity:.85;font:600 .75rem/1 system-ui,sans-serif}
+h1{margin:.6rem 0 .5rem;font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.2}
+.meta{font:.9rem system-ui,sans-serif;opacity:.9}
+main{padding:1.5rem 1.2rem 3rem}
+h2{color:var(--accent);font-size:1.35rem;margin-top:2rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin:1.5rem 0}
+.stats div{background:var(--card);border-left:4px solid var(--accent2);padding:.8rem 1rem;border-radius:6px;font:.9rem/1.4 system-ui,sans-serif}
+.stats b{display:block;font-size:1.8rem;color:var(--accent)}
+blockquote{margin:1.5rem 0;padding:.2rem 1rem;border-left:4px solid var(--accent);color:var(--muted);font-style:italic}
+ol li,ul li{margin:.4rem 0}
+.refs{font-size:.9rem;color:var(--muted);border-top:1px solid var(--line);margin-top:2.5rem;padding-top:1rem}
+.refs p{margin:.4rem 0}
+footer{text-align:center;color:var(--muted);font:.8rem system-ui,sans-serif;padding:1.5rem}
+
+nav{max-width:720px;margin:0 auto 1.2rem;display:flex;gap:1.2rem;font:600 .9rem system-ui,sans-serif}
+nav a{color:#fff;text-decoration:none;opacity:.8;padding-bottom:2px}
+nav a.on{opacity:1;border-bottom:2px solid var(--accent2)}
+.about-box{background:var(--card);border-left:4px solid var(--accent2);padding:1rem 1.2rem;border-radius:6px;font:1rem/1.6 system-ui,sans-serif}
+
+</style>
+</head>
+<body>
+<header><nav><a href="index.html" class="on">Home</a><a href="about.html">About</a></nav><div>
+<small>Scientific Writing Blog · DSC3114</small>
+<h1>Why a Farmer in Kabale Still Sells Blind: Building a Market Price System for Feature Phones</h1>
+<div class="meta">By Musinguzi Evary · BSc Information Technology, Year 3 · Uganda Christian University</div>
+</div></header>
+<main>
+<p>Picture a farmer in Bubare, up on the steep hills of Kabale. She has a few sacks of Irish potatoes ready to sell. A trader arrives on a motorbike and offers a price. Is it fair? She has no way of knowing what potatoes are fetching in Kabale town that same morning. The trader does know. So she accepts, and the gap between the two prices goes into his pocket.</p>
+<p>That small scene is the heart of my research. For my DSC3114 project I reviewed the evidence on mobile market information systems in Sub-Saharan Africa and used it to design the <strong>Farmer Market Price Information System (FMPIS)</strong>.</p>
+
+<h2>The problem: information is power</h2>
+<p>Smallholder farmers in Bubare, Kamuganguzi and Kabale Municipality depend on Irish potatoes, beans and maize for household income. Two things hurt them:</p>
+<ul>
+<li><strong>Information asymmetry.</strong> Travelling middlemen hold current municipal prices and underquote at the farm gate.</li>
+<li><strong>High search costs.</strong> Buyers burn fuel and time going village to village to find produce.</li>
+</ul>
+
+<h2>What the literature says</h2>
+<p>I searched IEEE Xplore, Google Scholar, Scopus and IFPRI (2007–2026) following the PRISMA method. From 148 records, I screened out duplicates and off-topic work until 12 core empirical studies remained for synthesis.</p>
+<div class="stats">
+<div><b>45%</b>of farmers rely mainly on word of mouth and peers</div>
+<div><b>30%</b>rely on traders and middlemen</div>
+<div><b>78%</b>use basic feature phones</div>
+<div><b>22%</b>use smartphones</div>
+</div>
+<blockquote>Smartphone-only apps exclude nearly 4 out of 5 smallholder farmers in rural districts.</blockquote>
+<p>That finding changed my thinking. Most “agri-tech” ideas start with an app. The evidence says the farmers who need help most do not have the phone to run one.</p>
+
+<h2>Five barriers to adoption</h2>
+<ol>
+<li><strong>Data staleness:</strong> outdated, unverified prices destroy trust.</li>
+<li><strong>Language gap:</strong> English-only menus exclude Rukiga and Runyankore speakers.</li>
+<li><strong>High perishability:</strong> potatoes spoil fast if buyers are not found quickly.</li>
+<li><strong>Weak signal:</strong> patchy highland internet favours light USSD and SMS sessions.</li>
+<li><strong>Privacy risks:</strong> exposed phone numbers invite spam and harassment.</li>
+</ol>
+<p>I also used two theories to frame this. The Technology Acceptance Model (Davis, 1989) says people adopt a tool if it is useful and easy. Diffusion of Innovations (Rogers, 2003) adds that low complexity and local language speed up rural uptake.</p>
+
+<h2>The design: FMPIS</h2>
+<p>Each barrier shaped a part of the system:</p>
+<ul>
+<li><strong>Basic-phone access.</strong> Farmers dial a USSD code such as *123# or send an SMS keyword, in English or Rukiga/Runyankore, with no mobile internet needed.</li>
+<li><strong>Telecom aggregator and backend.</strong> Africa’s Talking routes each session to a database of daily crop and market prices.</li>
+<li><strong>Verified web dashboard.</strong> Agricultural officers and market leaders confirm and publish daily prices for potatoes, beans and maize, which keeps the data fresh and trusted.</li>
+<li><strong>Opt-in matching.</strong> Sellers list quantities and buyers search stock. Phone numbers are shared only when both sides agree, in line with Uganda’s Data Protection and Privacy Act, 2019.</li>
+</ul>
+
+<h2>What comes next</h2>
+<p>The review gives me a design, not proof that it works. Next I will survey 60 farmers and 20 market actors across the three study areas, then build an Agile prototype and test it with the Technology Acceptance Model.</p>
+<p>My main lesson is simple: technology for farmers should fit the phone in their pocket, the language they speak and the trust they already have.</p>
+
+<div class="refs">
+<strong>References</strong>
+<p>Aker, J. C. (2010). Information from markets near and far. <em>AEJ: Applied Economics, 2</em>(3), 46–59.</p>
+<p>Davis, F. D. (1989). Perceived usefulness, perceived ease of use, and user acceptance. <em>MIS Quarterly, 13</em>(3), 319–340.</p>
+<p>Ferris, S., Engoru, P., &amp; Kaganzi, E. (2008). <em>Making market information services work better for the poor in Uganda.</em> IFPRI.</p>
+<p>Jensen, R. (2007). The digital provide. <em>Quarterly Journal of Economics, 122</em>(3), 879–924.</p>
+</div>
+</main>
+<footer>Uganda Christian University · Advent 2026 Project-Based Examination</footer>
+</body>
+</html>
